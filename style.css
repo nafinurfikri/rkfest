@@ -1,0 +1,186 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.container {
+  height: 100vh;
+  background-image: url(src/wallpaper-desktop);
+}
+
+/* profile   */
+
+.profile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 600px;
+  position: absolute;
+  top: 50px;
+  left: 80px;
+}
+
+.profile-left img {
+  width: 200px;
+  height: 200px;
+  border-radius: 100%;
+  border: 2px solid;
+  margin-right: 50px;
+}
+
+.profile-right h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.profile-right p {
+  margin: 20px 0;
+}
+
+.profile-right .social-media {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.profile-right .social-media .social-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  padding: 10px;
+  text-decoration: none;
+  color: #333;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.profile-right .social-media .social-link span {
+  display: none;
+}
+
+.profile-right .social-media .social-link:hover span {
+  display: block;
+}
+
+.profile-right .social-media .social-link:hover {
+  width: 150px;
+}
+
+.profile-right .social-media .instagram:hover {
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
+  box-shadow: 0 10px 30px rgba(225, 48, 108, 0.6);
+  color: white;
+}
+
+.profile-right .social-media .instagram:hover .icon {
+  filter: brightness(0) invert(1);
+}
+
+.profile-right .social-media .youtube:hover {
+  background: #ff0000;
+  box-shadow: 0 10px 30px rgba(255, 0, 0, 0.6);
+  color: white;
+}
+
+.profile-right .social-media .youtube:hover .icon {
+  filter: brightness(0) invert(1);
+}
+
+.profile-right .social-media .facebook:hover {
+  background: #1877f2;
+  box-shadow: 0 10px 30px rgba(24, 119, 242, 0.6);
+  color: white;
+}
+
+.profile-right .social-media .facebook:hover .icon {
+  filter: brightness(0) invert(1);
+}
+
+.profile-right .social-media .tiktok:hover {
+  background: #000000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  color: white;
+}
+
+.profile-right .social-media .tiktok:hover .icon {
+  filter: brightness(0) invert(1);
+}
+
+.profile-right .social-media .icon {
+  height: 20px;
+  width: 20px;
+  flex-shrink: 0;
+  transition: filter 0.3s ease;
+}
+
+.profile-right .social-media .social-name {
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* Animasi floating */
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/*sticker*/
+
+.sticker {
+  width: 150px;
+  height: 150px;
+  animation: floating 3s ease-in-out infinite;
+}
+
+.robo-kreatif1 {
+  position: absolute;
+  bottom: 200px;
+  right: 400px;
+  animation-delay: 0s;
+}
+
+.robo-kreatif2 {
+  position: absolute;
+  right: 80px;
+  top: 150px;
+  animation-delay: 0.5s;
+}
+
+.robo-kreatif3 {
+  position: absolute;
+  bottom: 200px;
+  left: 400px;
+  animation-delay: 1s;
+}
+
+.robo-kreatif4 {
+  position: absolute;
+  bottom: 50px;
+  right: 80px;
+  animation-delay: 1.5s;
+}
+
+.robo-kreatif5 {
+  position: absolute;
+  bottom: 50px;
+  left: 80px;
+  animation-delay: 2s;
+}
