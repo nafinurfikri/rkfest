@@ -1,64 +1,129 @@
-// Custom Cursor
-const cursor = document.querySelector(".cursor");
-const cursorFollower = document.querySelector(".cursor-follower");
+// Scroll Reveal Animation
+function reveal() {
+  const reveals = document.querySelectorAll(".reveal");
 
-document.addEventListener("mousemove", (e) => {
-  cursor.style.left = e.clientX + "px";
-  cursor.style.top = e.clientY + "px";
-  cursorFollower.style.left = e.clientX + "px";
-  cursorFollower.style.top = e.clientY + "px";
+  reveals.forEach((element) => {
+    const windowHeight = window.innerHeight;
+    const elementTop = element.getBoundingClientRect().top;
+    const elementVisible = 150; // Trigger 150px sebelum element terlihat
+
+    if (elementTop < windowHeight - elementVisible) {
+      element.classList.add("active");
+    }
+  });
+}
+
+// Jalankan fungsi reveal saat scroll
+window.addEventListener("scroll", reveal);
+
+// Jalankan sekali saat halaman pertama kali dimuat
+reveal();
+
+// Smooth scroll untuk scroll indicator
+document.querySelector(".scroll-indicator").addEventListener("click", () => {
+  const nextSection = document.querySelector(".bg-section");
+  nextSection.scrollIntoView({ behavior: "smooth" });
 });
 
-// Parallax Effect on Stickers
-const stickers = document.querySelectorAll(".sticker");
-document.addEventListener("mousemove", (e) => {
-  const mouseX = e.clientX / window.innerWidth;
-  const mouseY = e.clientY / window.innerHeight;
+// Set initial state untuk cards (hidden)
+const cards = document.querySelectorAll(
+  ".tujuan-card, .lomba-card, .target-item"
+);
 
-  stickers.forEach((sticker, index) => {
-    const speed = (index + 1) * 20;
-    const x = (mouseX - 0.5) * speed;
-    const y = (mouseY - 0.5) * speed;
-    sticker.style.transform = `translate(${x}px, ${y}px)`;
+cards.forEach((card) => {
+  card.style.opacity = "0";
+  card.style.transform = "translateY(50px) scale(0.9)";
+  card.style.transition = "all 0.6s ease";
+});
+
+// Animasi card beruntun saat scroll
+function revealCards() {
+  // Tujuan Cards
+  const tujuanCards = document.querySelectorAll(".tujuan-card");
+  revealCardSection(tujuanCards);
+
+  // Lomba Cards
+  const lombaCards = document.querySelectorAll(".lomba-card");
+  revealCardSection(lombaCards);
+
+  // Target Cards
+  const targetCards = document.querySelectorAll(".target-item");
+  revealCardSection(targetCards);
+}
+
+function revealCardSection(cards) {
+  cards.forEach((card, index) => {
+    const windowHeight = window.innerHeight;
+    const elementTop = card.getBoundingClientRect().top;
+    const elementVisible = 100;
+
+    if (elementTop < windowHeight - elementVisible) {
+      setTimeout(() => {
+        card.style.opacity = "1";
+        card.style.transform = "translateY(0) scale(1)";
+      }, index * 150); // Delay 150ms untuk setiap card
+    }
+  });
+}
+
+window.addEventListener("scroll", revealCards);
+revealCards(); // Panggil saat load
+
+// Animasi card hover dengan tilt effect (opsional)
+cards.forEach((card) => {
+  card.addEventListener("mouseenter", function () {
+    this.style.transition = "transform 0.3s ease";
+  });
+
+  card.addEventListener("mousemove", function (e) {
+    const rect = this.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = (y - centerY) / 10;
+    const rotateY = (centerX - x) / 10;
+
+    this.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+  });
+
+  card.addEventListener("mouseleave", function () {
+    this.style.transform = "perspective(1000px) rotateX(0) rotateY(0) scale(1)";
   });
 });
 
-// Animated Counter
-const counters = document.querySelectorAll(".stat-number");
-const speed = 200;
+// Animasi untuk timeline items
+const timelineItems = document.querySelectorAll(".timeline-item");
 
-const animateCounter = (counter) => {
-  const target = +counter.getAttribute("data-target");
-  const increment = target / speed;
+function revealTimeline() {
+  timelineItems.forEach((item, index) => {
+    const windowHeight = window.innerHeight;
+    const elementTop = item.getBoundingClientRect().top;
+    const elementVisible = 100;
 
-  const updateCount = () => {
-    const count = +counter.innerText;
-    if (count < target) {
-      counter.innerText = Math.ceil(count + increment);
-      setTimeout(updateCount, 10);
-    } else {
-      counter.innerText = target + "+";
-    }
-  };
-
-  updateCount();
-};
-
-// Intersection Observer for Counter Animation
-const observerOptions = {
-  threshold: 0.5,
-};
-
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      const counter = entry.target;
-      animateCounter(counter);
-      observer.unobserve(counter);
+    if (elementTop < windowHeight - elementVisible) {
+      setTimeout(() => {
+        item.style.opacity = "1";
+        item.style.transform = "translateX(0)";
+      }, index * 200); // Delay bertahap untuk setiap item
     }
   });
-}, observerOptions);
+}
 
-counters.forEach((counter) => {
-  observer.observe(counter);
+// Set initial state untuk timeline items
+timelineItems.forEach((item, index) => {
+  item.style.opacity = "0";
+  item.style.transition = "all 0.6s ease";
+
+  // Item ganjil dari kiri, item genap dari kanan
+  if (index % 2 === 0) {
+    item.style.transform = "translateX(-50px)";
+  } else {
+    item.style.transform = "translateX(50px)";
+  }
 });
+
+window.addEventListener("scroll", revealTimeline);
+revealTimeline();
