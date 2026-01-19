@@ -19,16 +19,14 @@ window.addEventListener("scroll", reveal);
 // Jalankan sekali saat halaman pertama kali dimuat
 reveal();
 
-// Smooth scroll untuk scroll indicator
-document.querySelector(".scroll-indicator").addEventListener("click", () => {
-  const nextSection = document.querySelector(".bg-section");
-  nextSection.scrollIntoView({ behavior: "smooth" });
-});
+// Smooth scroll untuk tulisan scroll indicator
+// document.querySelector(".scroll-indicator").addEventListener("click", () => {
+//   const nextSection = document.querySelector(".bg-section");
+//   nextSection.scrollIntoView({ behavior: "smooth" });
+// });
 
 // Set initial state untuk cards (hidden)
-const cards = document.querySelectorAll(
-  ".tujuan-card, .lomba-card, .target-item"
-);
+const cards = document.querySelectorAll(".tujuan-card, .target-item");
 
 cards.forEach((card) => {
   card.style.opacity = "0";
@@ -43,8 +41,8 @@ function revealCards() {
   revealCardSection(tujuanCards);
 
   // Lomba Cards
-  const lombaCards = document.querySelectorAll(".lomba-card");
-  revealCardSection(lombaCards);
+  // const lombaCards = document.querySelectorAll(".lomba-card");
+  // revealCardSection(lombaCards);
 
   // Target Cards
   const targetCards = document.querySelectorAll(".target-item");
@@ -70,6 +68,7 @@ window.addEventListener("scroll", revealCards);
 revealCards(); // Panggil saat load
 
 // Animasi card hover dengan tilt effect (opsional)
+
 cards.forEach((card) => {
   card.addEventListener("mouseenter", function () {
     this.style.transition = "transform 0.3s ease";
