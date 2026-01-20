@@ -19,30 +19,11 @@ window.addEventListener("scroll", reveal);
 // Jalankan sekali saat halaman pertama kali dimuat
 reveal();
 
-// Smooth scroll untuk tulisan scroll indicator
-// document.querySelector(".scroll-indicator").addEventListener("click", () => {
-//   const nextSection = document.querySelector(".bg-section");
-//   nextSection.scrollIntoView({ behavior: "smooth" });
-// });
-
-// Set initial state untuk cards (hidden)
-const cards = document.querySelectorAll(".tujuan-card, .target-item");
-
-cards.forEach((card) => {
-  card.style.opacity = "0";
-  card.style.transform = "translateY(50px) scale(0.9)";
-  card.style.transition = "all 0.6s ease";
-});
-
 // Animasi card beruntun saat scroll
 function revealCards() {
   // Tujuan Cards
   const tujuanCards = document.querySelectorAll(".tujuan-card");
   revealCardSection(tujuanCards);
-
-  // Lomba Cards
-  // const lombaCards = document.querySelectorAll(".lomba-card");
-  // revealCardSection(lombaCards);
 
   // Target Cards
   const targetCards = document.querySelectorAll(".target-item");
@@ -68,6 +49,7 @@ window.addEventListener("scroll", revealCards);
 revealCards(); // Panggil saat load
 
 // Animasi card hover dengan tilt effect (opsional)
+const cards = document.querySelectorAll(".tujuan-card, .target-item");
 
 cards.forEach((card) => {
   card.addEventListener("mouseenter", function () {
